@@ -113,7 +113,7 @@ aside section+section{margin-top:22px}
 /* placeholders */
 .sheet .b.cur.isempty::after{position:absolute;left:0;right:0;top:0;color:var(--faint);pointer-events:none;font-weight:400;text-align:inherit;white-space:nowrap;overflow:hidden}
 .sheet.dlg-left .b.cur.isempty[data-t=cue]::after,.sheet.dlg-left .b[data-t=cue]+.b.cur.isempty::after{top:.7em}
-.sheet .b.cur.isempty[data-t=action]::after{content:"지문  ·  줄 맨 앞에 ₩ 씬  ·  - 대사"}
+.sheet .b.cur.isempty[data-t=action]::after{content:"지문  ·  줄 맨 앞에 ₩(` 키) 씬  ·  - 대사"}
 .sheet .b.cur.isempty[data-t=cue]::after{content:"이름"}
 .sheet .b.cur.isempty[data-t=line]::after{content:"대사"}
 .sheet .b.cur.isempty[data-t=paren]::after{content:"(지시문)"}
@@ -272,6 +272,8 @@ kbd.k{display:inline-block;font:12px/1 ui-monospace,Menlo,monospace;background:v
   .sheet .b[data-t=scene]{break-after:avoid}
   .sheet .b[data-t=cue]{break-after:avoid}
 }
+.credit{margin-top:18px;padding-top:12px;border-top:1px solid #EFEFEC}
+.credit a{color:var(--accent-ink)}
 </style>
 </head>
 <body>
@@ -363,7 +365,7 @@ kbd.k{display:inline-block;font:12px/1 ui-monospace,Menlo,monospace;background:v
 <div class="modal" id="m-help"><div class="card">
   <h2>사용법 <button class="icon" data-close>✕</button></h2>
   <table class="cheat">
-    <tr><td><kbd class="k">₩</kbd></td><td><b>씬 추가.</b> 줄 맨 앞에 입력하면 씬 제목이 되고 번호가 자동으로 매겨집니다. 중간에 씬을 추가하거나 삭제해도 번호가 다시 정리됩니다. (영문 입력 상태의 <kbd class="k">\</kbd> <kbd class="k">`</kbd>도 같은 기능입니다)</td></tr>
+    <tr><td><kbd class="k">₩</kbd> <kbd class="k">` ~</kbd></td><td><b>씬 추가.</b> 줄 맨 앞에 입력하면 씬 제목이 되고 번호가 자동으로 매겨집니다. 중간에 씬을 추가하거나 삭제해도 번호가 다시 정리됩니다. 맥에서는 숫자 1 왼쪽의 <kbd class="k">` ~</kbd> 키를 한글 상태로 누르면 ₩가 입력됩니다. 윈도우에서는 <kbd class="k">\</kbd>(₩) 키입니다. 영문 상태의 <kbd class="k">`</kbd> <kbd class="k">\</kbd>도 같은 기능입니다.</td></tr>
     <tr><td><kbd class="k">-</kbd></td><td><b>대사.</b> 줄 맨 앞에 입력한 뒤 이름 → <kbd class="k">Space</kbd> / <kbd class="k">Tab</kbd> / <kbd class="k">Enter</kbd> 누르면 대사 칸으로 넘어갑니다. 이름은 설정에 따라 자동으로 굵게 표시됩니다.</td></tr>
     <tr><td><kbd class="k">( )</kbd></td><td>지시문은 별도 형식 없이 대사 안에 함께 작성합니다. <code>밥 먹었어? (웃으며) 그럼 됐어.</code></td></tr>
     <tr><td><kbd class="k">Enter</kbd></td><td>씬 → 지문, 이름 → 대사, 대사 → 지문으로 자동 전환됩니다. 빈 줄에서 누르면 지문으로 돌아갑니다.</td></tr>
@@ -378,6 +380,7 @@ kbd.k{display:inline-block;font:12px/1 ui-monospace,Menlo,monospace;background:v
     <tr><td>붙여넣기</td><td>메모장에 <code>₩거실 / 밤</code>, <code>-지우 밥 먹었어?</code> 형식으로 작성한 글을 붙여넣으면 자동으로 변환됩니다. 이 편집기에서 복사한 내용도 형식이 유지됩니다.</td></tr>
   </table>
   <p class="tip" style="margin-top:14px">게스트 모드에서는 이 브라우저에만 자동 저장됩니다. 로그인하면 계정에 저장되어 다른 기기에서도 이어서 작성할 수 있습니다. 별도 보관이 필요하면 내보내기 → 백업을 이용해 주세요.</p>
+  <p class="tip credit">심너울(X <a href="https://x.com/neoulneoul" target="_blank" rel="noopener">@neoulneoul</a>) 작가님의 '시나리오의 거장'을 참고하여, 비영리 및 개인 사용 목적으로 개량하였습니다.</p>
 </div></div>
 
 <!-- 설정 -->
@@ -483,7 +486,7 @@ const normT=t=>t==='paren'?'line':(TYPES.includes(t)?t:'action'); // 예전 지�
 const LABEL={scene:'씬',action:'지문',cue:'이름',line:'대사',paren:'지시문'};
 const HINT={
   scene:'장소 / 시간 쓰기  ·  Enter → 지문',
-  action:'줄 맨 앞에 ₩ 씬  ·  - 대사  ·  빈 줄에서 Tab → 이름',
+  action:'줄 맨 앞에 ₩(` 키) 씬  ·  - 대사  ·  빈 줄에서 Tab → 이름',
   cue:'띄어쓰기 · Tab · Enter → 대사  ·  ↑↓ 자동완성',
   line:'Enter → 지문  ·  ⇧Enter → 대사 이어쓰기',
   paren:'Enter → 대사'
@@ -950,7 +953,7 @@ function fmt(){return SCENE_FMTS[S.sceneFmt]||SCENE_FMTS[0]}
 function refreshScenes(){
   const f=fmt();let n=0,html='';
   for(const b of ed.children)if(b.dataset.t==='scene'){n++;html+=`<li data-n="${n}"><span>${esc(f.pre+n+f.suf)}</span>${esc(b.textContent)||'<em style="color:var(--faint)">(제목 없음)</em>'}</li>`}
-  $('#scenes').innerHTML=html||'<p class="empty">₩ 를 입력해 첫 씬을 만들어 보세요</p>';
+  $('#scenes').innerHTML=html||'<p class="empty">₩(맥은 ` 키)를 입력해 첫 씬을 만들어 보세요</p>';
   $('#sceneCount').textContent=n||'';
 }
 function refreshChars(){
